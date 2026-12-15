@@ -1,0 +1,12 @@
+.header-div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 10px;
+  margin: 10px;
+  margin-right: 100px;
+  margin-left: 100px;
+  border-bottom: 1px solid rgb(141, 139, 139);
+  color: #004741;
+  
+}
