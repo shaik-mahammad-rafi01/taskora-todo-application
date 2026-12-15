@@ -1,7 +1,7 @@
 import express from "express";
 import { Request, Response } from "express";
 import { config } from "dotenv";
-import { client } from "./config/db";
+import sequelize from "./config/sequelize";
 config();
 const app = express();
 
@@ -13,7 +13,7 @@ app.get("/", (request: Request, response: Response) => {
 
 async function startServer() {
   try {
-    await client.connect();
+    await sequelize.authenticate();
     console.log("Database is connected");
 
     app.listen(port, () => {
