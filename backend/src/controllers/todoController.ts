@@ -1,5 +1,5 @@
 import { request, Request , Response } from "express";
-import { getAllTodos, TodoService } from "../services/todoServices";
+import { getAllTodos, TodoService, todoUpdateService } from "../services/todoServices";
 export const createTodo = async(request : Request , response : Response) =>{
 
     try{
@@ -33,5 +33,37 @@ export const getTodos = async (request: Request, response: Response)=>{
     }
     catch(error){
         return response.status(500).json(error)
+    }
+}
+
+export const updateTodo = async(request : Request , response:Response)=>{
+    try{
+        const id = Number(request.params.id);
+        const {title , isCompleted} = request.body;
+
+        if(!Number.isInteger(id) || id <=0 ){
+            return response.status(400).json({message : "Id is invalid"})
+        }
+
+        if(title===undefined || isCompleted === undefined){
+            return response.status(400).json({Message : "Providde atleast one field to update"});
+        }
+
+        if(title !== undefined && (typeof title!== "string")){
+            return response.status(400).json({Message : "Empty todo is not allowed"})
+        }
+
+        const todoData =  {
+            ...(title !== undefined && {title :title.trim()}),
+            ...(isCompleted!==undefined&& {isCompleted})
+        }
+        const newTodo = await todoUpdateService(id, todoData);
+        if(!newTodo){
+            return response.status(404).json({Message : "Todo not found"})
+        }
+        return response.status(200).json({Message : "Updated todo successfully"})
+    }
+    catch(error){
+        return response.status(500).json({Message : error})
     }
 }

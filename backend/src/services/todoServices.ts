@@ -15,3 +15,14 @@ export const getAllTodos  = async()=>{
     const todos= await Todo.findAll();
     return todos;
 }
+
+export const todoUpdateService= async (id:number , todoData : {title? : string , isComppleted? : boolean}) =>{
+   
+        const existingTodo = await Todo.findByPk(id);
+        if(!existingTodo){
+            return null;
+        }
+        await existingTodo.update(todoData);
+        return existingTodo
+   
+}
