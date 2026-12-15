@@ -1,10 +1,9 @@
-import "./App.css";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
     <>
-      <h1>Hello Taskora !</h1>
-      <p>This is a Todo management application</p>
+      <Dashboard />
     </>
   );
 }
