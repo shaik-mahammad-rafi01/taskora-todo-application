@@ -19,6 +19,7 @@ A simple backend Todo API built with Node.js, Express, TypeScript, Sequelize, an
 
 - Create a todo
 - List all todos
+- Update a todo
 
 ## Tech Stack
 
