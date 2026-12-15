@@ -2,6 +2,19 @@
 
 A simple backend Todo API built with Node.js, Express, TypeScript, Sequelize, and PostgreSQL.
 
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Clone the Repository](#clone-the-repository)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [Run the Server](#run-the-server)
+- [Notes](#notes)
+
 ## Features
 
 - Create a todo
@@ -37,6 +50,13 @@ taskora-todo-application/
 
 - Node.js
 - PostgreSQL
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/shaik-mahammad-rafi01/taskora-todo-application.git
+cd taskora-todo-application
+```
 
 ### Installation
 
