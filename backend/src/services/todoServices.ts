@@ -26,3 +26,14 @@ export const todoUpdateService= async (id:number , todoData : {title? : string ,
         return existingTodo
    
 }
+
+export const deleteTodoService = async(id:number)=>{
+    const todo = await Todo.findByPk(id);
+
+    if(!todo){
+        return "Todo is not found"
+    }
+
+     await todo.destroy();
+     return todo;
+}
