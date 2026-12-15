@@ -1,5 +1,5 @@
 import { request, Request , Response } from "express";
-import { getAllTodos, TodoService, todoUpdateService } from "../services/todoServices";
+import { deleteTodoService, getAllTodos, TodoService, todoUpdateService } from "../services/todoServices";
 export const createTodo = async(request : Request , response : Response) =>{
 
     try{
@@ -67,3 +67,23 @@ export const updateTodo = async(request : Request , response:Response)=>{
         return response.status(500).json({Message : error})
     }
 }
+
+    export const deleteTodo = async(request:Request, response:Response)=>{
+        try {
+            const id = Number(request.params.id);
+
+            if(!Number.isInteger(id) || id <=0 ){
+                return response.status(400).json({message : "Id is invalid"})
+            }
+
+            const deletedTodo = await deleteTodoService(id);
+
+            if(!deletedTodo){
+                return response.status(404).json({Message : "Todo is not found!"})
+            }
+
+            return response.status(200).json({Message : "Deleted Todo", data : deletedTodo});
+        } catch (error) {
+            return response.status(500).json({Message : error})
+        }
+    }
