@@ -1,5 +1,5 @@
 import { request, Request , Response } from "express";
-import { TodoService } from "../services/todoServices";
+import { getAllTodos, TodoService } from "../services/todoServices";
 export const createTodo = async(request : Request , response : Response) =>{
 
     try{
@@ -26,3 +26,12 @@ export const createTodo = async(request : Request , response : Response) =>{
     }
 }
 
+export const getTodos = async (request: Request, response: Response)=>{
+    try{
+        const allTodos = await getAllTodos();
+        return response.status(200).json({message : "Successfully retrives todos" , allTodos})
+    }
+    catch(error){
+        return response.status(500).json(error)
+    }
+}
