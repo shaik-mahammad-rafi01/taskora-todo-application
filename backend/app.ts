@@ -1,19 +1,22 @@
-import express from "express";
-import { Request, Response } from "express";
 import { config } from "dotenv";
-import { client } from "./config/db";
+import express, { Request, Response } from "express";
+import sequelize from "./config/sequelize";
+import { todoRouter } from "./src/routes/todoRoutes";
 config();
 const app = express();
+app.use(express.json());
 
 const port = process.env.PORT;
 
 app.get("/", (request: Request, response: Response) => {
   response.send("Server is started");
 });
+app.use("/", todoRouter);
 
 async function startServer() {
   try {
-    await client.connect();
+    await sequelize.authenticate();
+    sequelize.sync();
     console.log("Database is connected");
 
     app.listen(port, () => {
