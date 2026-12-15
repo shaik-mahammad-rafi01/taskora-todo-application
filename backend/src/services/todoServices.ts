@@ -10,3 +10,8 @@ import { todoItem } from "../types/todo";
     })
     return newTodo;
 }
+
+export const getAllTodos  = async()=>{
+    const todos= await Todo.findAll();
+    return todos;
+}
