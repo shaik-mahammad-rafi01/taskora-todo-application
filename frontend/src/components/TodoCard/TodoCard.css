@@ -1,0 +1,35 @@
+.card-container {
+  background: #ffffff;
+  border: 1px solid #e5eceb;
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2d2c;
+}
+
+.status {
+  align-self: flex-start;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.status.completed {
+  color: #1f6a4a;
+  background: #e8f5ef;
+}
+
+.status.pending {
+  color: #8a5a00;
+  background: #fff6dd;
+}

@@ -1,0 +1,33 @@
+.main-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5eceb;
+  border-radius: 12px;
+}
+
+.text-container h3 {
+  color: #5f7472;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.text-container h2 {
+  color: #1f2d2c;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.text-container p {
+  color: #5f7472;
+  line-height: 1.5;
+}
+
+.image-container img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
