@@ -10,10 +10,32 @@
   gap: 12px;
 }
 
+.card-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .title {
   font-size: 18px;
   font-weight: 600;
   color: #1f2d2c;
+  margin: 0;
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 4px;
+  color: #b42318;
+}
+
+.delete-btn:hover {
+  opacity: 0.8;
 }
 
 .status {
