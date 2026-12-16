@@ -1,0 +1,117 @@
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(5px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 450px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+
+  animation: modalOpen 0.25s ease;
+}
+
+.modal h2 {
+  color: #004741;
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin-top: 8px;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dddddd;
+  border-radius: 9px;
+  outline: none;
+  background-color: #fafafa;
+  color: #222222;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.modal input:focus,
+.modal select:focus {
+  border-color: #004741;
+  box-shadow: 0 0 0 3px rgba(0, 71, 65, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.modal-actions button[type="button"] {
+  background-color: #eeeeee;
+  color: #444444;
+}
+
+.modal-actions button[type="submit"] {
+  background-color: #004741;
+  color: #ffffff;
+}
+
+.modal-actions button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+@keyframes modalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 22px;
+  }
+
+  .modal h2 {
+    font-size: 21px;
+  }
+}
