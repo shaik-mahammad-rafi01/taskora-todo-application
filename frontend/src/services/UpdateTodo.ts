@@ -1,4 +1,5 @@
 import type { todoItem } from "../types/todo";
+import { API_BASE_URL } from "./api";
 
 type UpdateTodoResponse = { todo?: todoItem; message?: string } | todoItem;
 
@@ -6,7 +7,7 @@ export const updateTodo = async (
   id: number,
   payload: { title?: string; isCompleted?: boolean }
 ): Promise<todoItem> => {
-  const response = await fetch(`/todos/update/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/todos/update/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
