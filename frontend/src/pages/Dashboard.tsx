@@ -7,6 +7,7 @@ import { getAllTodos } from "../services/GetTodos";
 import type { todoItem } from "../types/todo";
 import AddTodoModal from "../components/Model/AddTodoModel";
 import { createTodo } from "../services/PostTodo";
+import { deleteTodo } from "../services/DeleteTodo";
 
 const Dashboard = () => {
   const [todos, setTodos] = useState<todoItem[]>([]);
@@ -19,6 +20,15 @@ const Dashboard = () => {
       setIsModelOpen(false);
     } catch (error) {
       console.error("Error creating Todo:", error);
+    }
+  };
+
+  const handleDeleteTodo = async (id: number) => {
+    try {
+      await deleteTodo(id);
+      setTodos((previousTodos) => previousTodos.filter((todo) => todo.id !== id));
+    } catch (error) {
+      console.error("Error deleting Todo:", error);
     }
   };
 
@@ -57,7 +67,7 @@ const Dashboard = () => {
 
         <div className="todos-list">
           {todos.map((todo) => (
-            <TodoCard key={todo.id} todo={todo} />
+            <TodoCard key={todo.id} todo={todo} onDelete={handleDeleteTodo} />
           ))}
         </div>
       </section>
