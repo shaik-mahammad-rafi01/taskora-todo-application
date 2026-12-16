@@ -1,33 +1,28 @@
 # Taskora Todo Application
 
-A simple backend Todo API built with Node.js, Express, TypeScript, Sequelize, and PostgreSQL.
-
-## Table of Contents
-
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Clone the Repository](#clone-the-repository)
-  - [Installation](#installation)
-  - [Environment Variables](#environment-variables)
-  - [Run the Server](#run-the-server)
-- [Notes](#notes)
+A full-stack Todo app with a **React + Vite (TypeScript)** frontend and a **Node.js/Express + TypeScript + Sequelize + PostgreSQL** backend.
 
 ## Features
 
-- Create a todo
-- List all todos
-- Update a todo
-- Delete a todo
+- List todos (`GET /todos`)
+- Create a todo (modal form)
+- Edit a todo (modal form, prefilled)
+- Delete a todo (trash icon on each card)
+- Responsive UI with a shared color palette (teal/neutral)
+
 ## Tech Stack
 
-- Node.js
-- Express 5
+**Frontend**
+- React 19, TypeScript
+- Vite 8
+- ESLint
+
+**Backend**
+- Node.js, Express 5
 - TypeScript
 - Sequelize ORM
 - PostgreSQL
+- CORS, dotenv
 
 ## Project Structure
 
@@ -43,35 +38,41 @@ taskora-todo-application/
       routes/
       services/
       types/
+  frontend/
+    src/
+      components/
+      pages/
+      services/
+      types/
+    vite.config.ts
+  README.md
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js
+- Node.js (LTS recommended)
 - PostgreSQL
 
-### Clone the Repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/shaik-mahammad-rafi01/taskora-todo-application.git
 cd taskora-todo-application
 ```
 
-### Installation
+## Backend setup
 
 ```bash
 cd backend
 npm install
 ```
 
-### Environment Variables
-
-Create a `.env` file in `backend/` with the following values:
+Create `backend/.env`:
 
 ```env
-PORT=3000
+PORT=5000
 DATABASE=your_database_name
 USER=your_db_user
 PASSWORD=your_db_password
@@ -79,15 +80,47 @@ HOST=localhost
 DB_PORT=5432
 ```
 
-### Run the Server
+Start the backend (development, via nodemon):
 
 ```bash
 npm start
 ```
 
-The server starts with `nodemon app.ts` and connects to PostgreSQL on startup.
+The API listens on `http://localhost:5000` (or your `PORT`). On startup the app authenticates to the database and runs `sequelize.sync()`.
 
+## Frontend setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Vite dev server proxies `/todos` requests to `http://localhost:5000` (see `frontend/vite.config.ts`). Open the URL shown in the terminal (usually `http://localhost:5173`).
+
+### Frontend scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Type-check (`tsc -b`) and production build |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+
+## API (current)
+
+Base path (mounted in backend): `/todos`
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/todos/` | List all todos |
+| `POST` | `/todos/` | Create a todo (`{ "title": string, "isCompleted": boolean }`) |
+| `PUT` | `/todos/update/:id` | Update a todo (at least one of `title`, `isCompleted`) |
+| `DELETE` | `/todos/delete/:id` | Delete a todo |
+
+`GET /` (root) returns a simple health message: “Server is started”.
 
 ## Notes
 
-- This repository currently contains the backend service only.
+- Ensure PostgreSQL is running and credentials in `.env` are correct before starting the backend.
+- If you change the backend port, update the Vite proxy in `frontend/vite.config.ts` to match.
