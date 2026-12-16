@@ -4,13 +4,16 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const sequelize = new Sequelize(
-    process.env.DATABASE as string,
-    process.env.USER as string,
-    process.env.PASSWORD as string,
+    process.env.DATABASE_URL as string,
     {
-        host: process.env.HOST,
-        port: Number(process.env.DB_PORT) || 5432,
         dialect: "postgres",
+        logging: false,
+        dialectOptions: {
+            ssl: {
+                require: true,
+                rejectUnauthorized: false,
+            },
+        },
     }
 );
 
