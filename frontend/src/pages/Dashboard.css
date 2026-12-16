@@ -1,35 +1,50 @@
 .dashboard {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 0 20px 40px;
+  padding: 0 20px 48px;
 }
 
 .todos-section {
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .todos-heading {
   font-size: 20px;
-  color: #004741;
+  color: var(--color-text);
   margin-bottom: 16px;
+  letter-spacing: -0.01em;
 }
 
 .todos-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
 }
+
 .titles {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .add-btn {
-  padding: 8px;
-  border-radius: 20px;
-  margin: 10px;
-  background-color:#004741;
-  border-width: 0px;
-  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  margin: 0;
+  background-color: var(--color-primary);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.add-btn:active {
+  transform: translateY(1px);
 }

@@ -1,13 +1,20 @@
 .card-container {
-  background: #ffffff;
-  border: 1px solid #e5eceb;
-  border-radius: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   padding: 16px;
   min-height: 96px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-container:hover {
+  border-color: #cbd8d7;
+  box-shadow: var(--shadow-md);
 }
 
 .card-row {
@@ -18,10 +25,11 @@
 }
 
 .title {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
-  color: #1f2d2c;
+  color: var(--color-text);
   margin: 0;
+  line-height: 1.4;
 }
 
 .delete-btn {
@@ -30,12 +38,15 @@
   cursor: pointer;
   font-size: 18px;
   line-height: 1;
-  padding: 2px 4px;
-  color: #b42318;
+  padding: 4px;
+  color: var(--color-danger);
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .delete-btn:hover {
-  opacity: 0.8;
+  background-color: #fff1e6;
+  color: #9a3412;
 }
 
 .status {
@@ -47,11 +58,11 @@
 }
 
 .status.completed {
-  color: #1f6a4a;
-  background: #e8f5ef;
+  color: #0f5c46;
+  background: #dcf5ec;
 }
 
 .status.pending {
   color: #8a5a00;
-  background: #fff6dd;
+  background: #fff4d9;
 }
