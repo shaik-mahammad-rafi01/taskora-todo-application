@@ -19,3 +19,17 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
 }
+.titles {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.add-btn {
+  padding: 8px;
+  border-radius: 20px;
+  margin: 10px;
+  background-color: #3d83f4;
+  border-width: 0px;
+  color: white;
+}

@@ -27,7 +27,11 @@ const Dashboard = () => {
       <Header />
       <Welcome />
       <section className="todos-section">
-        <h2 className="todos-heading">My Tasks</h2>
+        <div className="titles">
+          <h2 className="todos-heading">My Tasks</h2>
+          <button className="add-btn">+ Add Todo</button>
+        </div>
+
         <div className="todos-list">
           {todos.map((todo) => (
             <TodoCard key={todo.id} todo={todo} />
