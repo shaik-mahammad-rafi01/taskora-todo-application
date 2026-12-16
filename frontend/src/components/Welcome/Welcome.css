@@ -3,27 +3,30 @@
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5eceb;
-  border-radius: 12px;
+  padding: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .text-container h3 {
-  color: #5f7472;
+  color: var(--color-text-muted);
   font-size: 16px;
   margin-bottom: 6px;
+  font-weight: 500;
 }
 
 .text-container h2 {
-  color: #1f2d2c;
+  color: var(--color-text);
   font-size: 28px;
   margin-bottom: 8px;
+  letter-spacing: -0.02em;
 }
 
 .text-container p {
-  color: #5f7472;
-  line-height: 1.5;
+  color: var(--color-text-muted);
+  line-height: 1.6;
 }
 
 .image-container img {

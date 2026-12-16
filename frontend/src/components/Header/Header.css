@@ -4,16 +4,17 @@
   align-items: center;
   gap: 12px;
   padding: 20px 0;
-  margin-bottom: 24px;
-  border-bottom: 1px solid #d8e2e1;
-  color: #004741;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
 }
 
 .header-div h1 {
   font-size: 28px;
+  letter-spacing: -0.02em;
 }
 
 .header-div p {
-  color: #5f7472;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
