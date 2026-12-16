@@ -1,0 +1,21 @@
+.dashboard {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.todos-section {
+  margin-top: 24px;
+}
+
+.todos-heading {
+  font-size: 20px;
+  color: #004741;
+  margin-bottom: 16px;
+}
+
+.todos-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
