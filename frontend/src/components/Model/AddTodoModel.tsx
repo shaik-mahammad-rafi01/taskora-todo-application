@@ -1,14 +1,23 @@
 import { useState } from "react";
-import './AddTodoModel.css'
+import "./AddTodoModel.css";
 
 interface AddTodoModalProps {
   onClose: () => void;
   onAdd: (todo: { title: string; isCompleted: boolean }) => void;
+  initialTitle?: string;
+  initialIsCompleted?: boolean;
+  titleText?: string;
 }
 
-const AddTodoModal = ({ onClose, onAdd }: AddTodoModalProps) => {
-  const [title, setTitle] = useState("");
-  const [isCompleted, setIsCompleted] = useState(false);
+const AddTodoModal = ({
+  onClose,
+  onAdd,
+  initialTitle = "",
+  initialIsCompleted = false,
+  titleText = "Add New Todo",
+}: AddTodoModalProps) => {
+  const [title, setTitle] = useState(initialTitle);
+  const [isCompleted, setIsCompleted] = useState(initialIsCompleted);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -16,7 +25,7 @@ const AddTodoModal = ({ onClose, onAdd }: AddTodoModalProps) => {
     if (!title.trim()) return;
 
     onAdd({
-      title,
+      title: title.trim(),
       isCompleted,
     });
 
@@ -26,7 +35,7 @@ const AddTodoModal = ({ onClose, onAdd }: AddTodoModalProps) => {
   return (
     <div className="modal-overlay">
       <div className="modal">
-        <h2>Add New Todo</h2>
+        <h2>{titleText}</h2>
 
         <form onSubmit={handleSubmit}>
           <label>Todo Task</label>
@@ -40,9 +49,7 @@ const AddTodoModal = ({ onClose, onAdd }: AddTodoModalProps) => {
           <label>Completion Status</label>
           <select
             value={String(isCompleted)}
-            onChange={(event) =>
-              setIsCompleted(event.target.value === "true")
-            }
+            onChange={(event) => setIsCompleted(event.target.value === "true")}
           >
             <option value="false">Not Completed</option>
             <option value="true">Completed</option>
@@ -53,9 +60,7 @@ const AddTodoModal = ({ onClose, onAdd }: AddTodoModalProps) => {
               Cancel
             </button>
 
-            <button type="submit">
-              Confirm
-            </button>
+            <button type="submit">Confirm</button>
           </div>
         </form>
       </div>
