@@ -58,10 +58,10 @@ export const updateTodo = async(request : Request , response:Response)=>{
             ...(isCompleted!==undefined&& {isCompleted})
         }
         const newTodo = await todoUpdateService(id, todoData);
-        if(!newTodo){
-            return response.status(404).json({Message : "Todo not found"})
+        if (!newTodo) {
+            return response.status(404).json({ message: "Todo not found" });
         }
-        return response.status(200).json({Message : "Updated todo successfully"})
+        return response.status(200).json({ message: "Updated todo successfully", todo: newTodo });
     }
     catch(error){
         return response.status(500).json({Message : error})
