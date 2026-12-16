@@ -13,7 +13,7 @@ const port = process.env.PORT;
 app.get("/", (request: Request, response: Response) => {
   response.send("Server is started");
 });
-app.use("/", todoRouter);
+app.use("/todos", todoRouter);
 
 async function startServer() {
   try {
