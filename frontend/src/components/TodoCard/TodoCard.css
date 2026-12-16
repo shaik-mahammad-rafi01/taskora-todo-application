@@ -32,11 +32,32 @@
   line-height: 1.4;
 }
 
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.edit-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+  color: var(--color-primary);
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+}
+
 .delete-btn {
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 18px;
   line-height: 1;
   padding: 4px;
   color: var(--color-danger);
