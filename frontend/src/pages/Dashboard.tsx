@@ -6,18 +6,20 @@ import "./Dashboard.css";
 import { getAllTodos } from "../services/GetTodos";
 import type { todoItem } from "../types/todo";
 import AddTodoModal from "../components/Model/AddTodoModel";
+import { createTodo } from "../services/PostTodo";
 
 const Dashboard = () => {
   const [todos, setTodos] = useState<todoItem[]>([]);
   const [isModelOpen, setIsModelOpen] = useState(false);
 
-  const handleAddTodo = (newTodo: { title: string; isCompleted: boolean }) => {
-    const todo: todoItem = {
-      id: Date.now(),
-      ...newTodo,
-    };
-
-    setTodos((previousTodos) => [...previousTodos, todo]);
+  const handleAddTodo = async (newTodo: { title: string; isCompleted: boolean }) => {
+    try {
+      const createdTodo = await createTodo(newTodo);
+      setTodos((previousTodos) => [...previousTodos, createdTodo]);
+      setIsModelOpen(false);
+    } catch (error) {
+      console.error("Error creating Todo:", error);
+    }
   };
 
   useEffect(() => {
